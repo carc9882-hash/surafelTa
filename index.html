@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Surafel Tamirat — Web developer and networking professional in Ethiopia.">
+  <meta name="author" content="Surafel Tamirat">
+  <meta name="theme-color" content="#101b2d">
+  <title>Surafel Ta | Web Developer & Network Professional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root{
+      --navy:#101b2d;--navy2:#17263d;--ink:#172235;--muted:#68758a;
+      --teal:#16a085;--teal2:#0f806c;--gold:#f2b84b;--paper:#f5f7fa;
+      --white:#fff;--line:#e4e9f0;--max:1160px;--shadow:0 18px 50px rgba(16,27,45,.09)
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{font-family:"DM Sans",sans-serif;color:var(--ink);background:var(--paper);line-height:1.7}
+    h1,h2,h3,h4{font-family:Manrope,sans-serif;line-height:1.15;letter-spacing:-.035em}
+    a{color:inherit}
+    img{max-width:100%;display:block}
+    .wrap{width:min(92%,var(--max));margin:auto}
+    .section{padding:96px 0}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--teal2);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin-bottom:15px}
+    .eyebrow:before{content:"";width:24px;height:2px;background:var(--gold)}
+    .section-title{font-size:clamp(2rem,4vw,3rem);margin-bottom:14px;color:var(--navy)}
+    .section-lead{color:var(--muted);max-width:650px;margin-bottom:42px}
+    :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+    .topbar{position:fixed;inset:0 0 auto;z-index:99;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(228,233,240,.85)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .logo{font:800 1.15rem Manrope,sans-serif;text-decoration:none;color:var(--navy);letter-spacing:-.04em}
+    .logo span{color:var(--teal)}
+    .navlinks{display:flex;align-items:center;gap:27px;list-style:none}
+    .navlinks a{text-decoration:none;color:#526075;font-size:.9rem;font-weight:700;transition:.2s}
+    .navlinks a:hover{color:var(--teal)}
+    .navlinks .nav-cta{background:var(--navy);color:#fff;padding:11px 18px;border-radius:9px}
+    .navlinks .nav-cta:hover{background:var(--teal);color:#fff}
+    .menu-btn{display:none;border:0;background:transparent;color:var(--navy);font-size:1.35rem;padding:8px;cursor:pointer}
+    .hero{padding:155px 0 76px;background:radial-gradient(circle at 85% 20%,rgba(22,160,133,.12),transparent 27%),linear-gradient(135deg,#f7f9fc 0%,#edf3f6 100%);overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:70px;align-items:center}
+    .availability{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid #d9e8e3;background:#fff;border-radius:99px;color:#327463;font-size:.82rem;font-weight:700;margin-bottom:25px}
+    .availability i{font-size:.55rem;color:#20b486}
+    .hero h1{font-size:clamp(2.7rem,6.3vw,5.4rem);font-weight:800;color:var(--navy);max-width:750px;margin-bottom:23px}
+    .hero h1 span{color:var(--teal)}
+    .hero-copy{font-size:1.1rem;color:#5c687b;max-width:620px}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin:32px 0 27px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;border-radius:10px;text-decoration:none;font-weight:800;font-size:.92rem;border:1px solid transparent;transition:transform .2s,background .2s}
+    .btn:hover{transform:translateY(-3px)}
+    .btn-primary{background:var(--teal);color:#fff;box-shadow:0 9px 22px rgba(22,160,133,.2)}
+    .btn-primary:hover{background:var(--teal2)}
+    .btn-outline{border-color:#cbd5df;color:var(--navy);background:#fff}
+    .btn-outline:hover{border-color:var(--teal);color:var(--teal)}
+    .socials{display:flex;gap:10px;flex-wrap:wrap}
+    .socials a{width:41px;height:41px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:11px;color:#536176;text-decoration:none;transition:.2s}
+    .socials a:hover{background:var(--navy);color:#fff;transform:translateY(-3px)}
+    .portrait-wrap{position:relative;max-width:365px;margin:auto}
+    .portrait-wrap:before{content:"";position:absolute;inset:22px -18px -18px 22px;background:var(--gold);border-radius:28px}
+    .portrait{position:relative;aspect-ratio:4/5;border-radius:25px;overflow:hidden;background:linear-gradient(145deg,#1ca889,#13253b);display:grid;place-items:center;color:#fff;font:800 15rem Manrope;box-shadow:var(--shadow)}
+    .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:start}
+    .about-copy p{color:#5e6b7e;margin:0 0 16px}
+    .about-card{background:var(--navy);color:#fff;padding:30px;border-radius:18px;box-shadow:var(--shadow)}
+    .about-card h3{font-size:1.25rem;margin-bottom:18px}
+    .detail{display:flex;gap:13px;padding:13px 0;border-top:1px solid rgba(255,255,255,.13)}
+    .detail i{color:var(--gold);width:20px;padding-top:4px}
+    .detail b{display:block;font-size:.9rem}
+    .detail span{color:#bdc8d7;font-size:.84rem}
+    .skills-section{background:#fff;border-block:1px solid var(--line)}
+    .skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .skill-card{padding:27px;border:1px solid var(--line);border-radius:16px;background:#fff;transition:.25s}
+    .skill-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c8e3dc}
+    .skill-head{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+    .skill-icon{width:45px;height:45px;border-radius:12px;display:grid;place-items:center;background:#e8f6f2;color:var(--teal);font-size:1.15rem}
+    .skill-head h3{font-size:1.12rem;color:var(--navy)}
+    .chips{display:flex;flex-wrap:wrap;gap:9px}
+    .chips span{background:#f2f5f8;border:1px solid #e6ebf0;color:#526075;padding:7px 11px;border-radius:7px;font-size:.83rem;font-weight:600}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service{padding:26px;background:#fff;border:1px solid var(--line);border-radius:15px}
+    .service i{font-size:1.35rem;color:var(--teal);margin-bottom:17px}
+    .service h3{font-size:1.08rem;margin-bottom:9px;color:var(--navy)}
+    .service p{font-size:.91rem;color:var(--muted)}
+    .experience-section{background:#fff;border-block:1px solid var(--line)}
+    .timeline{max-width:900px}
+    .job{padding:27px 0;border-top:1px solid var(--line)}
+    .job h3{font-size:1.2rem;color:var(--navy);margin-bottom:5px}
+    .job p{color:#5f6c7f;font-size:.94rem}
+    .projects-section{background:var(--navy);color:#fff}
+    .projects-section .section-title{color:#fff}
+    .projects-section .section-lead{color:#b9c5d5}
+    .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .project{background:#192a42;border:1px solid #2a3b53;border-radius:16px;overflow:hidden;transition:.25s}
+    .project:hover{transform:translateY(-5px);border-color:#3d806f;box-shadow:0 18px 35px rgba(0,0,0,.18)}
+    .project-visual{height:185px;background:linear-gradient(135deg,#1aa889,#14263e);display:grid;place-items:center;color:#eafff8;font-size:3rem;position:relative;overflow:hidden}
+    .project-visual:after{content:"";position:absolute;width:240px;height:240px;border:1px solid rgba(255,255,255,.15);border-radius:50%;right:-60px;top:-110px}
+    .project-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .project-body{padding:24px}
+    .project-body h3{font-size:1.2rem;margin-bottom:9px}
+    .project-body p{color:#bdc9d8;font-size:.92rem}
+    .project-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+    .project-tags span{font-size:.75rem;color:#d5eee6;border:1px solid #3b5b5a;border-radius:6px;padding:4px 9px}
+    .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}
+    .edu-grid h3{font-size:1.35rem;color:var(--navy);margin-bottom:22px}
+    .edu-item{border-left:3px solid var(--gold);padding:4px 0 18px 18px;margin-bottom:15px}
+    .edu-item b{display:block;color:var(--navy);font-size:1rem}
+    .edu-item span{display:block;color:var(--muted);font-size:.9rem}
+    .contact-section{background:#fff}
+    .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:55px}
+    .contact-copy p{color:var(--muted);margin-bottom:25px}
+    .contact-list{display:grid;gap:12px}
+    .contact-item{display:flex;align-items:center;gap:14px;padding:13px;border:1px solid var(--line);border-radius:12px;text-decoration:none}
+    .contact-item i{width:40px;height:40px;border-radius:10px;background:#e8f6f2;color:var(--teal);display:grid;place-items:center}
+    .contact-item small{display:block;color:var(--muted)}
+    .contact-form{padding:27px;border:1px solid var(--line);border-radius:17px;background:var(--paper)}
+    .contact-form h3{font-size:1.25rem;margin-bottom:18px;color:var(--navy)}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    input,textarea{width:100%;padding:13px 14px;border:1px solid #dce3eb;border-radius:9px;background:#fff;font:inherit;color:var(--ink);margin-bottom:13px}
+    textarea{min-height:135px;resize:vertical}
+    .full{grid-column:1/-1}
+    .contact-form button{border:0;cursor:pointer}
+    footer{background:#0b1423;color:#aeb9c8;padding:30px 0}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .footer-inner b{color:#fff}
+    .footer-social{display:flex;gap:14px}
+    .footer-social a{color:#d4deea;text-decoration:none}
+    .footer-social a:hover{color:var(--gold)}
+    .back-top{position:fixed;right:22px;bottom:22px;width:45px;height:45px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:var(--shadow);z-index:20}
+    .reveal{opacity:0;transform:translateY(16px);transition:opacity .65s,transform .65s}
+    .reveal.visible{opacity:1;transform:none}
+    @media(max-width:900px){
+      .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:45px}
+      .hero-copy{max-width:700px}.portrait-wrap{max-width:310px}
+      
+      .services-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:700px){
+      .section{padding:72px 0}.nav{height:68px}.menu-btn{display:block}
+      .navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;padding:20px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}
+      .navlinks.open{display:flex}.navlinks li a{display:block;padding:12px 0}.navlinks .nav-cta{display:inline-block;padding:10px 15px;margin-top:7px}
+      .hero{padding:120px 0 55px}.hero h1{font-size:clamp(2.5rem,12vw,4rem)}
+      
+      .skill-grid,.services-grid,.project-grid,.edu-grid{grid-template-columns:1fr}
+      
+      .fields{grid-template-columns:1fr}.full{grid-column:auto}
+      
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="logo" href="#home">SURAFEL<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    <ul class="navlinks" id="navLinks">
+      <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li><li><a href="#education">Education</a></li><li><a class="nav-cta" href="#contact">Contact <i class="fa-solid fa-arrow-right"></i></a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="reveal">
+        <div class="availability"><i class="fa-solid fa-circle"></i> Web Development and Networking</div>
+        <h1>Building websites.<br><span>Connecting networks.</span></h1>
+        <p class="hero-copy">I'm <strong>Surafel Tamirat</strong>, a Computer Science graduate focused on building responsive websites and setting up and troubleshooting networks.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact"><i class="fa-regular fa-paper-plane"></i> Get in touch</a>
+          <a class="btn btn-outline" href="mailto:carc9882@gmail.com?subject=Request%20for%20CV"><i class="fa-regular fa-file-lines"></i> Request my CV</a>
+        </div>
+        <div class="socials" aria-label="Social links">
+          <a href="https://www.youtube.com/@cherchertechinfo" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="mailto:carc9882@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+          <a href="tel:+251707658197" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
+        </div>
+      </div>
+      <div class="portrait-wrap reveal">
+        <div class="portrait">ST<img src="asset/photo.jpg" alt="Portrait of Surafel Tamirat" onerror="this.remove()"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy reveal">
+      <div class="eyebrow">About me</div>
+      <h2 class="section-title">Practical technology, clearly delivered.</h2>
+      <p>I am a web developer and networking professional based in Ethiopia, with a background in Computer Science.</p>
+      <p>I build responsive, database-driven websites and support reliable networks, backed by experience in hardware maintenance and technical training.</p>
+      <p>Through <strong>Chercher Tech Info</strong>, I also publish learning resources that help people build practical ICT skills.</p>
+    </div>
+    <aside class="about-card reveal">
+      <h3>Professional profile</h3>
+      <div class="detail"><i class="fa-solid fa-graduation-cap"></i><div><b>Education</b><span>BSc in Computer Science</span></div></div>
+      <div class="detail"><i class="fa-solid fa-location-dot"></i><div><b>Location</b><span>Ethiopia</span></div></div>
+      <div class="detail"><i class="fa-solid fa-laptop-code"></i><div><b>Focus areas</b><span>Web development and networking</span></div></div>
+      <div class="detail"><i class="fa-solid fa-language"></i><div><b>Languages</b><span>Afaan Oromo, Amharic and English</span></div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="section skills-section" id="skills">
+  <div class="wrap">
+    <div class="eyebrow">Technical capabilities</div>
+    <h2 class="section-title">Skills & technologies</h2>
+    <p class="section-lead">Web development and networking, supported by database and hardware skills.</p>
+    <div class="skill-grid">
+      <article class="skill-card reveal"><div class="skill-head"><div class="skill-icon"><i class="fa-solid fa-code"></i></div><h3>Web Development</h3></div><div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PHP</span><span>Responsive Design</span><span>WordPress</span></div></article>
+      <article class="skill-card reveal"><div class="skill-head"><div class="skill-icon"><i class="fa-solid fa-network-wired"></i></div><h3>Networking</h3></div><div class="chips"><span>TCP/IP</span><span>LAN</span><span>Subnetting</span><span>VLAN Concepts</span><span>Network Troubleshooting</span></div></article>
+      <article class="skill-card reveal"><div class="skill-head"><div class="skill-icon"><i class="fa-solid fa-database"></i></div><h3>Database Systems</h3></div><div class="chips"><span>SQL</span><span>MySQL</span><span>Database Design</span><span>DB Administration</span><span>Data Management</span></div></article>
+      <article class="skill-card reveal"><div class="skill-head"><div class="skill-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div><h3>Hardware & IT Support</h3></div><div class="chips"><span>PC Hardware</span><span>Software Support</span><span>ATM Deployment</span><span>Maintenance</span><span>Technical Troubleshooting</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="eyebrow">Services</div><h2 class="section-title">Professional services</h2>
+    <p class="section-lead">Technical services focused on practical results.</p>
+    <div class="services-grid">
+      <article class="service reveal"><i class="fa-solid fa-window-maximize"></i><h3>Website Development</h3><p>Responsive websites and web-based solutions designed around clear user needs.</p></article>
+      <article class="service reveal"><i class="fa-solid fa-network-wired"></i><h3>Network Support</h3><p>Foundational network setup, troubleshooting and computer-lab support.</p></article>
+      <article class="service reveal"><i class="fa-solid fa-table"></i><h3>Database Solutions</h3><p>Database design, SQL practice and database-driven application development.</p></article>
+      <article class="service reveal"><i class="fa-solid fa-computer"></i><h3>Hardware & Maintenance</h3><p>Computer hardware support, deployment activities and maintenance operations.</p></article>
+      <article class="service reveal"><i class="fa-solid fa-chalkboard-user"></i><h3>ICT Training</h3><p>Practical training in web development, databases, networking and computer fundamentals.</p></article>
+      <article class="service reveal"><i class="fa-solid fa-graduation-cap"></i><h3>COC Learning Support</h3><p>Learning materials and practical preparation support for HNS and WDDBA Level IV–V learners.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section experience-section" id="experience">
+  <div class="wrap">
+    <div class="eyebrow">Career</div><h2 class="section-title">Professional experience</h2>
+    <p class="section-lead">Experience in technical operations and ICT training.</p>
+    <div class="timeline">
+      <article class="job reveal"><h3>Technical Training &amp; Laboratory Support</h3><p>Delivered practical training in web development and database administration, and supported computer laboratory activities.</p></article>
+      <article class="job reveal"><h3>ATM Deployment &amp; Maintenance</h3><p>Installed and deployed ATMs, resolved hardware faults and performed routine maintenance.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section projects-section" id="projects">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#8ee0c8">Selected work</div><h2 class="section-title">Projects & initiatives</h2>
+    <p class="section-lead">Selected software and educational work.</p>
+    <div class="project-grid">
+      <article class="project reveal"><div class="project-visual"><i class="fa-solid fa-seedling"></i><img src="asset/OBU.PNG" alt="Farming management system preview" onerror="this.remove()"></div><div class="project-body"><h3>Oda Bultum University Farming Management System</h3><p>A web-based system for managing university farming operations.</p><div class="project-tags"><span>PHP</span><span>MySQL</span><span>Web Application</span></div></div></article>
+      <article class="project reveal"><div class="project-visual"><i class="fa-brands fa-youtube"></i><img src="asset/youtube.PNG" alt="Chercher Tech Info preview" onerror="this.remove()"></div><div class="project-body"><h3>Chercher Tech Info</h3><p>An educational platform sharing ICT tutorials and learning resources in web development, databases, networking and computer skills.</p><div class="project-tags"><span>ICT Education</span><span>YouTube</span><span>Digital Learning</span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="education">
+  <div class="wrap edu-grid">
+    <div class="reveal"><div class="eyebrow">Academic background</div><h2 class="section-title">Education</h2>
+      <div class="edu-item"><b>BSc in Computer Science</b><span>Oda Bultum University</span></div>
+      <div class="edu-item"><b>Level V: Hardware &amp; Networking Service</b><span>Chercher PTC</span></div>
+      <div class="edu-item"><b>Level V: Web Development & Database Administration</b><span>Chercher PTC</span></div>
+    </div>
+    <div class="reveal"><div class="eyebrow">Professional development</div><h2 class="section-title">Additional learning</h2>
+      <div class="edu-item"><b>Android Developer Fundamentals</b><span></span></div>
+      <div class="edu-item"><b>Data Science</b><span></span></div>
+      <div class="edu-item"><b>Programming Fundamentals</b><span></span></div>
+      <div class="edu-item"><b>Networking Fundamentals</b><span>Professional training</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact-section" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Get in touch</div><h2 class="section-title">Contact me</h2>
+    <p class="section-lead">Available for web projects, technical support, training and collaboration.</p>
+    <div class="contact-grid">
+      <div class="contact-copy reveal">
+        <div class="contact-list">
+          <a class="contact-item" href="mailto:carc9882@gmail.com"><i class="fa-regular fa-envelope"></i><span><b>Email</b><small>carc9882@gmail.com</small></span></a>
+          <a class="contact-item" href="tel:+251960408197"><i class="fa-solid fa-phone"></i><span><b>Phone</b><small>+251 707658197</small></span></a>
+          <a class="contact-item" href="https://www.youtube.com/@cherchertechinfo" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i><span><b>YouTube</b><small>@cherchertechinfo</small></span></a>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <h3>Send an email</h3>
+        <form id="emailForm">
+          <div class="fields">
+            <input name="name" type="text" placeholder="Your name" aria-label="Your name" required>
+            <input name="email" type="email" placeholder="Your email" aria-label="Your email" required>
+          </div>
+          <input name="subject" type="text" placeholder="Subject" aria-label="Subject" required>
+          <textarea name="message" placeholder="Write your message..." aria-label="Your message" required></textarea>
+          <button class="btn btn-primary" type="submit"><i class="fa-regular fa-paper-plane"></i> Open email app</button>
+          <p style="font-size:.78rem;color:#7b8798;margin-top:10px">This opens your email application with your message prepared.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap footer-inner"><div><b>Surafel Tamirat</b><br>Web Developer &amp; Network Professional<br><span>© All rights reserved.</span></div><div class="footer-social"><a href="https://www.youtube.com/@cherchertechinfo" target="_blank" rel="noopener">YouTube</a><a href="mailto:carc9882@gmail.com">Email</a></div></div></footer>
+<a class="back-top" href="#home" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+
+<script>
+  const menuBtn=document.getElementById('menuBtn');
+  const navLinks=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',()=>{
+    const open=navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded',String(open));
+    menuBtn.innerHTML=open?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';
+  });
+  navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded','false');
+    menuBtn.innerHTML='<i class="fa-solid fa-bars"></i>';
+  }));
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  document.getElementById('emailForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    const data=new FormData(this);
+    const subject=encodeURIComponent(data.get('subject'));
+    const body=encodeURIComponent('Name: '+data.get('name')+'\nEmail: '+data.get('email')+'\n\n'+data.get('message'));
+    window.location.href='mailto:carc9882@gmail.com?subject='+subject+'&body='+body;
+  });
+</script>
+</body>
+</html>
